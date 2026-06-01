@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0단계 — 메모 (정답)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>메모</h1>
+      <p id="count" class="count">0개</p>
+    </header>
+
+    <form id="memo-form" class="memo-form">
+      <input
+        id="memo-input"
+        class="memo-form__input"
+        type="text"
+        placeholder="메모를 입력하세요"
+        autocomplete="off"
+      />
+      <button class="memo-form__btn" type="submit">추가</button>
+    </form>
+
+    <ul id="memo-list" class="memo-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>0단계 — 메모 (골격)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--
+    HTML은 "구조"만 담당한다. 시맨틱 요소(header/main/section)를 쓴다.
+    아래 구조는 이미 채워뒀다. 너는 app.js에서 이 요소들을 JS로 조작하게 된다.
+    필요한 요소를 JS에서 찾을 수 있도록 id를 붙여뒀다.
+  -->
+    <main class="app">
+      <header class="app__header">
+        <h1>메모</h1>
+        <!-- TODO(5): 메모 개수를 여기에 표시 (예: "3개"). 처음엔 "0개" -->
+        <p id="count" class="count">0개</p>
+      </header>
+
+      <!--
+      폼: 입력 + 추가 버튼.
+      힌트: <form>의 submit 이벤트를 쓰면 Enter 키 입력도 자동으로 잡힌다.
+      그래서 button은 type="submit"으로 둔다.
+    -->
+      <form id="memo-form" class="memo-form">
+        <input
+          id="memo-input"
+          class="memo-form__input"
+          type="text"
+          placeholder="메모를 입력하세요"
+          autocomplete="off"
+        />
+        <button class="memo-form__btn" type="submit">추가</button>
+      </form>
+
+      <!-- 메모들이 여기에 <li>로 추가된다. 비어 있는 상태에서 시작. -->
+      <ul id="memo-list" class="memo-list"></ul>
+    </main>
+
+    <!-- JS는 맨 아래에서 로드 (DOM이 먼저 만들어진 뒤 실행되도록) -->
+    <script src="app.js"></script>
+  </body>
+</html>

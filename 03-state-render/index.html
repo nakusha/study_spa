@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3단계 — 상태와 렌더링 (골격)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>메모</h1>
+      <!-- 개수는 render()가 state.memos.length 로 채운다 -->
+      <p id="count" class="count">0개</p>
+    </header>
+
+    <form id="memo-form" class="memo-form">
+      <input id="memo-input" class="memo-form__input" type="text"
+             placeholder="메모를 입력하세요" autocomplete="off" />
+      <button class="memo-form__btn" type="submit">추가</button>
+    </form>
+
+    <!--
+      필터 버튼. 각 버튼의 data-filter 값을 app.js가 읽어 setFilter 한다.
+      현재 선택된 필터 버튼에는 render()가 .filter--active 를 붙인다.
+    -->
+    <div id="filters" class="filters" role="group" aria-label="필터">
+      <button type="button" data-filter="all">전체</button>
+      <button type="button" data-filter="active">미완료</button>
+      <button type="button" data-filter="done">완료</button>
+    </div>
+
+    <!-- render()가 이 안을 state 기준으로 통째로 다시 그린다. -->
+    <ul id="memo-list" class="memo-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

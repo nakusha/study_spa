@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5단계 — npm in browser (골격)</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!--
+    TODO: 여기에 import map 을 추가해라.
+    지금은 없어서 app.js 의 `import confetti from "canvas-confetti"` 가
+    "Failed to resolve module specifier" 에러를 낸다. (콘솔에서 직접 확인!)
+
+    힌트 (왜.md 참고):
+    <script type="importmap">
+    {
+      "imports": {
+        "canvas-confetti": "https://esm.sh/canvas-confetti@1"
+      }
+    }
+    </script>
+  -->
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>메모 🎉</h1>
+      <p id="count" class="count">0개</p>
+    </header>
+
+    <form id="memo-form" class="memo-form">
+      <input id="memo-input" class="memo-form__input" type="text"
+             placeholder="추가하면 폭죽이 터진다" autocomplete="off" />
+      <button class="memo-form__btn" type="submit">추가</button>
+    </form>
+
+    <ul id="memo-list" class="memo-list"></ul>
+  </main>
+
+  <!-- type="module" 이어야 import 구문이 동작한다 -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1단계 — fetch & server (정답)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>메모</h1>
+      <p id="count" class="count">0개</p>
+    </header>
+
+    <form id="memo-form" class="memo-form">
+      <input
+        id="memo-input"
+        class="memo-form__input"
+        type="text"
+        placeholder="메모를 입력하세요"
+        autocomplete="off"
+      />
+      <button class="memo-form__btn" type="submit">추가</button>
+    </form>
+
+    <!--
+      상태/에러 표시 영역.
+      로딩 중·실패 같은 "지금 무슨 일이 일어나는지"를 사용자에게 보여준다.
+      fetch 실패 시 app.js 가 여기에 메시지를 채운다.
+    -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <ul id="memo-list" class="memo-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
