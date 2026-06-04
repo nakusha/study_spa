@@ -47,6 +47,11 @@ function render() {
   //  2) const page = routes[path] || notFound
   //  3) view.innerHTML = page()
   //  4) highlightNav(path)
+  const path = location.pathname;
+  const page = routes[path] || notFound;
+
+  view.innerHTML = page();
+  highlightNav(path);
 }
 
 // path 로 이동: 주소창을 바꾸고(history.pushState) 화면을 다시 그린다.
@@ -54,21 +59,29 @@ function navigate(path) {
   // TODO:
   //  1) history.pushState(null, "", path)   // 페이지 이동 없이 주소만 바뀜
   //  2) render()
+
+  history.pushState(null, "", path);
+  render();
 }
 
 // 링크 클릭 가로채기: data-link 가 붙은 <a> 클릭 시 서버로 안 보내고 navigate() 호출.
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[data-link]");
   if (!link) return;
+
   // TODO:
   //  1) event.preventDefault()   // 이게 없으면 브라우저가 진짜로 그 주소로 이동(새로고침)해버린다
   //  2) navigate(link.getAttribute("href"))
+  event.preventDefault();
+  navigate(link.getAttribute("href"));
 });
 
 // 뒤로/앞으로 가기: 주소는 브라우저가 바꿔주므로 화면만 다시 그리면 된다.
 window.addEventListener("popstate", () => {
   // TODO: render()
+  render();
 });
 
 // 첫 진입 시 현재 주소에 맞는 화면 렌더
 // TODO: render()
+render();
